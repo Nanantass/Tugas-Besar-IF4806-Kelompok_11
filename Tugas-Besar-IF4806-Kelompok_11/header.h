@@ -3,7 +3,7 @@
 
 #include <iostream>
 #include <string>
-#include <limits>
+
 using namespace std;
 
 typedef struct elmPemasok *addressPemasok;
@@ -59,9 +59,18 @@ struct ListPesanan {
     addressPesanan first;
 };
 
+typedef struct elmRiwayat *addressRiwayat;
+struct elmRiwayat {
+    int idPelanggan;
+    ListPesanan daftarBelanja;
+    addressRiwayat next;
+};
+struct ListRiwayat {
+    addressRiwayat first;
+};
+
 void createList(ListToko &L);
 addressToko alokasiToko(int id, string nama, string lokasi);
-void dealokasiToko(addressToko P);
 void insertToko(ListToko &L, addressToko P);
 void deleteToko(ListToko &L, string namaToko);
 addressToko searchToko(ListToko L, string namaToko);
@@ -69,7 +78,6 @@ addressToko searchTokoByID(ListToko L, int id);
 void showAllToko(ListToko L);
 
 addressProduk alokasiProduk(string nama, int harga, int stok);
-void dealokasiProduk(addressProduk P);
 void insertProduk(addressToko P, addressProduk C);
 void deleteProduk(addressProduk &firstProduk, string namaProduk);
 addressProduk searchProduk(addressProduk firstProduk, string namaProduk);
@@ -81,15 +89,18 @@ void showPemasokProduk(addressProduk P);
 
 void createListPesanan(ListPesanan &L);
 addressPesanan alokasiPesanan(string nama, int harga, int qty);
-void dealokasiPesanan(addressPesanan P);
 void insertPesanan(ListPesanan &L, string nama, int harga, int qty);
 void updatePesanan(ListPesanan &L, string namaProduk, int qtyBaru);
 void deletePesanan(ListPesanan &L, string namaProduk);
 void showNota(ListPesanan L, int idPelanggan);
 int hitungTotalBiaya(ListPesanan L);
 
+void createListRiwayat(ListRiwayat &L);
+void insertRiwayat(ListRiwayat &L, int id, ListPesanan keranjang);
+void showSemuaRiwayat(ListRiwayat L);
+
 void menuAdmin();
-void menuStudiKasus(ListToko L);
+void menuStudiKasus(ListToko L, ListRiwayat &LR);
 void connectDataAwal(ListToko &L);
 
-#endif // HEADER_H_INCLUDED
+#endif
